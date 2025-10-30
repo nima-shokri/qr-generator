@@ -62,8 +62,8 @@ if (isset($_POST['text']) && !empty(trim($_POST['text']))) {
     <title>Text to QR Code Generator</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 40px; background: #f7f7f7; }
-        form { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        input[type=text] { width: 100%; padding: 10px; margin: 10px 0; }
+        form { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);padding:20px }
+        input[type=text] { padding: 10px; margin: 10px 0; display: block; width: calc(100% - 20px); }
         button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
         button:hover { background: #0056b3; }
     </style>
@@ -72,9 +72,11 @@ if (isset($_POST['text']) && !empty(trim($_POST['text']))) {
 
 <h2>Convert Text to QR Code (SVG & PNG)</h2>
 <form method="post">
-    <label for="text">Enter text or URL:</label><br>
-    <input type="text" name="text" id="text" placeholder="Enter text here..." required>
-    <button type="submit">Generate QR Code</button>
+    <div>
+        <label for="text">Enter text or URL:</label>
+        <input type="text" name="text" id="text" placeholder="Enter text here..." required>
+        <button type="submit">Generate QR Code</button>
+    </div>
 </form>
 
 </body>
